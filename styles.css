@@ -1835,8 +1835,9 @@ a {
     animation: floatBadge 4.6s ease-in-out infinite;
   }
   .proof-badge--top {
-    left: 10px;
-    top: 28px;
+    right: 24px;
+    left: auto;
+    top: 32px;
   }
   .proof-badge--bottom {
     right: 6px;
