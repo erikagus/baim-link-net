@@ -24,7 +24,7 @@
   --shadow-md: 0 16px 36px rgba(26, 24, 23, 0.1);
   --shadow-crimson: 0 20px 44px rgba(200, 10, 75, 0.12);
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --max-w: 1280px;
+  --max-w: 1320px;
 }
 
 *,
@@ -296,6 +296,8 @@ a {
   align-items: center;
   gap: 8px;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand__wordmark {
@@ -336,6 +338,8 @@ a {
   font-size: 11px;
   font-weight: 700;
   color: #b86b00;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -362,6 +366,7 @@ a {
   text-decoration: none;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
+  white-space: nowrap;
   transition: color 0.16s ease;
 }
 
@@ -377,7 +382,13 @@ a {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-coverage {
@@ -1760,7 +1771,7 @@ a {
 
 @media (min-width: 960px) {
   .container {
-    padding: 0 40px;
+    padding: 0 32px;
   }
   .trust-bar__desktop {
     display: inline;
@@ -1770,41 +1781,13 @@ a {
   }
   .navbar {
     height: 76px;
-  }
-  .brand__badge {
-    display: inline-flex;
-  }
-  .nav-links {
-    display: flex;
-    position: static;
-    flex-direction: row;
-    gap: 28px;
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-    background: transparent;
-  }
-  .nav-links a {
-    border: 0;
-    padding: 6px 0;
-    position: relative;
-  }
-  .nav-links a.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    border-radius: 2px;
-    background-color: var(--crimson);
+    gap: 20px;
   }
   .nav-coverage,
   .label-desktop {
     display: inline-flex;
   }
-  .label-mobile,
-  .burger {
+  .label-mobile {
     display: none;
   }
   .hero {
@@ -2005,9 +1988,54 @@ a {
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
+  .nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .nav-links a {
+    border: 0;
+    padding: 6px 0;
+    font-size: 13.5px;
+    position: relative;
+  }
+  .nav-links a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--crimson);
+  }
+  .burger {
+    display: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  .brand__badge {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1280px) {
   .container {
-    padding: 0 80px;
+    padding: 0 56px;
+  }
+  .nav-links {
+    gap: 28px;
+  }
+  .nav-links a {
+    font-size: 14px;
   }
   .hero__copy {
     width: 610px;
