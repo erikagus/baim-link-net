@@ -195,45 +195,7 @@
     }
   }
 
-  /* 5. Interactive Package Recommender */
-  function initPackageRecommender() {
-    var pills = document.querySelectorAll(".rec-pill");
-    var cards = document.querySelectorAll("[data-plan-card]");
-    var recNote = document.getElementById("rec-note");
-    var paketSelect = document.getElementById("paket-select");
-
-    var noteCopy = {
-      "30": "Rekomendasi: <strong>Micro 30 Mbps (Rp150.000/bln)</strong> — hemat dan stabil untuk warung, kios &amp; 1–2 kamera CCTV.",
-      "50": "Rekomendasi: <strong>Micro 50 Mbps (Rp165.000/bln)</strong> — paling pas untuk kasir POS, beberapa CCTV, dan aktivitas tim.",
-      "100": "Rekomendasi: <strong>Micro 100 Mbps (Rp180.000/bln)</strong> — maksimal untuk live streaming jualan, multi-CCTV, dan banyak perangkat."
-    };
-
-    var selectValue = {
-      "30": "Micro 30 Mbps (Rp150.000/bln)",
-      "50": "Micro 50 Mbps (Rp165.000/bln)",
-      "100": "Micro 100 Mbps (Rp180.000/bln)"
-    };
-
-    pills.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        var plan = pill.getAttribute("data-plan");
-        pills.forEach(function (p) {
-          var active = p === pill;
-          p.classList.toggle("is-active", active);
-          p.setAttribute("aria-selected", String(active));
-        });
-
-        cards.forEach(function (c) {
-          c.classList.toggle("is-recommended", c.getAttribute("data-plan-card") === plan);
-        });
-
-        if (recNote && noteCopy[plan]) recNote.innerHTML = noteCopy[plan];
-        if (paketSelect && selectValue[plan]) paketSelect.value = selectValue[plan];
-      });
-    });
-  }
-
-  /* 6. Baim's 1-2 Click Google Maps Pin -> WhatsApp Coverage Flow */
+  /* 5. Baim's 1-2 Click Google Maps Pin -> WhatsApp Coverage Flow */
   function initCoverageMapAndForm() {
     var form = document.getElementById("coverage-form");
     if (!form) return;
@@ -245,8 +207,6 @@
     var mapShell = document.getElementById("map-shell");
     var pinStatus = document.getElementById("pin-status");
     var pinStatusText = document.getElementById("pin-status-text");
-    var chip1 = document.getElementById("chip-step-1");
-    var chip2 = document.getElementById("chip-step-2");
     var sendBtn = document.getElementById("btn-send-wa");
     var errEl = document.getElementById("form-error");
     var okEl = document.getElementById("form-ok");
@@ -268,11 +228,6 @@
     function markPinLocked(labelText) {
       if (pinStatus) pinStatus.classList.add("is-locked");
       if (pinStatusText) pinStatusText.textContent = labelText;
-      if (chip1) {
-        chip1.classList.remove("is-active");
-        chip1.classList.add("is-done");
-      }
-      if (chip2) chip2.classList.add("is-active");
       if (sendBtn) sendBtn.classList.add("is-ready");
     }
 
@@ -343,10 +298,10 @@
           function (pos) {
             setPin(pos.coords.latitude, pos.coords.longitude, true);
             gpsBtn.disabled = false;
-            if (labelSpan) labelSpan.textContent = "Titik GPS Terkunci ✓ (Ambil Ulang)";
+            if (labelSpan) labelSpan.textContent = "Titik Lokasi Terkunci ✓";
           },
           function () {
-            showError("Izin GPS ditolak. Tap langsung di peta atau cari nama kelurahan di kotak pencarian.");
+            showError("Izin lokasi ditolak. Tap langsung di peta atau tempel link Google Maps secara manual.");
             gpsBtn.disabled = false;
             if (labelSpan) labelSpan.textContent = origText;
           },
@@ -417,20 +372,26 @@
 
       var lokasi = form.lokasi.value.trim();
       var nama = form.nama.value.trim();
-      var paket = form.paket ? form.paket.value : "";
+      var waRaw = form.wa ? form.wa.value.trim() : "";
+      var waClean = waRaw.replace(/[\s\-().]/g, "");
 
       if (!lokasi) {
-        showError("Pilih titik lokasi dulu lewat tombol GPS, tap peta, atau ketik alamat usaha Anda.");
+        showError("Pilih titik lokasi dulu lewat Lokasi Saya, tap peta, atau tempel link Google Maps.");
         if (gpsBtn) gpsBtn.classList.add("is-highlight");
         return;
       }
 
+      if (waClean && !/^(\+62|62|0)8\d{7,12}$/.test(waClean)) {
+        showError("Format nomor WhatsApp tidak valid. Contoh: 081234567890.");
+        return;
+      }
+
       var lines = [
-        "Halo Agen Resmi Linknet SMB, mohon bantu cek coverage lokasi usaha saya:",
-        "Titik Lokasi / Maps: " + lokasi
+        "Halo, saya ingin cek coverage area Linknet SMB.",
+        "Domisili Pemasangan: " + lokasi
       ];
-      if (nama) lines.push("Nama / Usaha: " + nama);
-      if (paket) lines.push("Paket Diminati: " + paket);
+      if (nama) lines.push("Nama Pemohon: " + nama);
+      if (waRaw) lines.push("Nomor WhatsApp: " + waRaw);
 
       var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
       window.open(waUrl, "_blank", "noopener");
@@ -449,7 +410,7 @@
     });
   }
 
-  /* 7. Footer Copyright Year */
+  /* 6. Footer Copyright Year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -457,7 +418,6 @@
     initHeroTextMotion();
     initScrollReveals();
     initScrollAndParallax();
-    initPackageRecommender();
     initCoverageMapAndForm();
   });
 })();
