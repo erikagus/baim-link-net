@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Linknet SMB – Paket Micro UMKM | Internet Bisnis Tanpa Batas</title>
+  <meta name="description" content="Linknet SMB Paket Micro untuk toko, warung, bengkel, dan online shop: 30–100 Mbps True Unlimited tanpa FUP, gratis pasang &amp; sewa modem, plus IP Dynamic-Public siap pantau CCTV dan kasir. Dikelola Agen Penjualan Resmi PT Link Net Tbk.">
+  <meta property="og:title" content="Linknet SMB – Paket Micro UMKM | Agen Penjualan Resmi PT Link Net Tbk">
+  <meta property="og:description" content="Internet fiber optik &amp; HFC mulai Rp150.000/bln tanpa FUP, gratis pasang &amp; modem, plus IP Dynamic-Public siap CCTV dan kasir.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Reusable SVG Symbols -->
+  <svg width="0" height="0" class="sr-svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-wa" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l2 .9c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-wifi" viewBox="0 0 24 24">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1.42 9a16 16 0 0 1 21.16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="20" r="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      </symbol>
+      <symbol id="icon-linknet-mark" viewBox="0 0 24 24">
+        <path d="M5 4L15 10L5 16V4Z" fill="#FBB900"/>
+        <path d="M15 10L21 13.5L11 19.5L5 16L15 10Z" fill="#C80A4B"/>
+        <path d="M15 4L21 7.5V13.5L15 10V4Z" fill="#F05A28"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. Top Official-Agent Trust Bar -->
+  <div class="trust-bar">
+    <div class="container trust-bar__inner">
+      <svg class="icon-15 text-gold" aria-hidden="true"><use href="#icon-shield"/></svg>
+      <p class="trust-bar__text">
+        <span class="trust-bar__desktop">Agen Penjualan Resmi <strong>Linknet SMB (PT Link Net Tbk)</strong> &nbsp;·&nbsp; Pembayaran 100% langsung ke rekening resmi perusahaan</span>
+        <span class="trust-bar__mobile">Agen Resmi <strong>Linknet SMB</strong> · Bayar ke Rekening Resmi</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="#atas" aria-label="Linknet SMB Beranda">
+        <span class="brand__wordmark">linknet</span>
+        <svg class="brand__ribbon" width="22" height="22" aria-hidden="true"><use href="#icon-linknet-mark"/></svg>
+        <span class="brand__divider" aria-hidden="true"></span>
+        <span class="brand__smb">SMB</span>
+        <span class="brand__badge">Official Partner</span>
+      </a>
+
+      <nav id="main-nav" class="nav-links" aria-label="Navigasi utama">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#paket">Paket Micro</a>
+        <a href="#usaha">Cocok Untuk</a>
+        <a href="#alur">Alur Pasang</a>
+        <a href="#faq">FAQ</a>
+        <a href="#testimoni">Testimoni</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm nav-coverage js-go-coverage" href="#coverage">Cek Coverage</a>
+        <a class="btn btn-yellow btn-sm" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20ingin%20konsultasi%20Paket%20Micro%20Linknet%20SMB." target="_blank" rel="noopener">
+          <svg class="icon-16" aria-hidden="true"><use href="#icon-wa"/></svg>
+          <span class="label-desktop">Chat WhatsApp</span>
+          <span class="label-mobile">Chat WA</span>
+        </a>
+        <button id="menu-toggle" class="burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="main-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="atas">
+    <!-- 3. Hero Section (Seamless Transparent Cutout + Curated Motion) -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow-pill" data-animate-scale>LINKNET SMB · PAKET MICRO UMKM</span>
+          <h1 data-animate-words>Internet Bisnis Tanpa Batas <span class="hero-accent">Untuk UMKM Makin Melesat.</span></h1>
+          <p class="hero__lead" data-reveal>Fiber optik &amp; HFC True Unlimited tanpa FUP. Gratis pasang, gratis modem, plus IP Dynamic-Public siap pantau CCTV &amp; kasir dari HP.</p>
+          <div class="hero__ctas" data-reveal>
+            <a class="btn btn-yellow btn-sheen" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20ingin%20konsultasi%20dan%20registrasi%20Paket%20Micro%20Linknet%20SMB." target="_blank" rel="noopener">
+              <svg class="icon-18" aria-hidden="true"><use href="#icon-wa"/></svg>
+              KONSULTASI VIA WHATSAPP
+            </a>
+            <a class="btn btn-white-outline js-go-coverage" href="#coverage">
+              <svg class="icon-16" aria-hidden="true"><use href="#icon-pin"/></svg>
+              Cek Coverage (1–2 Klik)
+            </a>
+          </div>
+          <p class="hero__micro" data-reveal>Mulai <strong>Rp150.000/bln</strong> (excl. PPN 11%) &nbsp;·&nbsp; Gratis Pasang &amp; Sewa Modem</p>
+        </div>
+
+        <div class="hero__visual" id="hero-visual">
+          <div class="hero__badges">
+            <div class="proof-badge proof-badge--top">
+              <span class="proof-badge__icon proof-badge__icon--yellow">
+                <svg class="icon-16" aria-hidden="true"><use href="#icon-check"/></svg>
+              </span>
+              <span class="proof-badge__body">
+                <strong>Gratis Pasang &amp; Modem</strong>
+                <small>Hemat biaya awal Rp0</small>
+              </span>
+            </div>
+            <div class="proof-badge proof-badge--bottom">
+              <span class="proof-badge__icon proof-badge__icon--crimson">
+                <svg class="icon-16" aria-hidden="true"><use href="#icon-wifi"/></svg>
+              </span>
+              <span class="proof-badge__body">
+                <strong>100% Tanpa FUP</strong>
+                <small>IP Dynamic-Public siap CCTV</small>
+              </span>
+            </div>
+          </div>
+
+          <img
+            src="assets/hero-consultant-cutout.png"
+            alt="Ilustrasi konsultan resmi Linknet SMB untuk koneksi toko, CCTV, WiFi, dan cloud UMKM"
+            class="hero__cutout"
+            width="540"
+            height="540"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Value Highlights Strip -->
+    <section class="highlights" aria-label="Keunggulan utama">
+      <div class="container highlights__grid" data-stagger>
+        <div class="highlight-item" data-reveal>
+          <span class="highlight-item__icon"><svg class="icon-20" aria-hidden="true"><use href="#icon-wifi"/></svg></span>
+          <div><strong>True Unlimited</strong><span>Tanpa batas kuota &amp; FUP</span></div>
+        </div>
+        <div class="highlight-item" data-reveal>
+          <span class="highlight-item__icon">
+            <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </span>
+          <div><strong>IP Dynamic-Public</strong><span>Akses CCTV &amp; kasir jarak jauh</span></div>
+        </div>
+        <div class="highlight-item" data-reveal>
+          <span class="highlight-item__icon"><svg class="icon-20" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+          <div><strong>Gratis Instalasi</strong><span>Bebas biaya pasang &amp; modem</span></div>
+        </div>
+        <div class="highlight-item" data-reveal>
+          <span class="highlight-item__icon">
+            <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </span>
+          <div><strong>Support Bisnis 24/7</strong><span>Hotline resmi PT Link Net Tbk</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Executive Authority Quote Band -->
+    <section class="quote-band" aria-label="Komitmen PT Link Net Tbk">
+      <div class="container quote-band__inner">
+        <div class="quote-band__left" data-reveal>
+          <span class="quote-band__bar" aria-hidden="true"></span>
+          <div>
+            <blockquote>“Linknet berkomitmen menghadirkan konektivitas bernilai tambah untuk mendorong daya saing dan keberlanjutan UMKM Indonesia di era digital.”</blockquote>
+            <cite><strong>Linggajaya Budiman</strong> <span>Chief of Enterprise, PT Link Net Tbk (Axiata Group) · enterprise.linknet.co.id</span></cite>
+          </div>
+        </div>
+        <div class="quote-band__stats" data-stagger>
+          <div class="stat-box" data-reveal>
+            <strong class="text-gold" data-count="200000" data-suffix="+">200.000+</strong>
+            <span>UMKM Potensial Jabodetabek</span>
+          </div>
+          <div class="stat-box" data-reveal>
+            <strong data-count="20" data-suffix="+ Tahun">20+ Tahun</strong>
+            <span>Jaringan Fiber Nasional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Keunggulan Section -->
+    <section id="keunggulan" class="section section--white">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">KENAPA LINKNET SMB</span>
+          <h2>Tinggalkan Internet Lemot, Saatnya Jalur Kelas Bisnis</h2>
+          <p>Dirancang khusus menjawab kendala harian pelaku UMKM — stabil, hemat, dan mudah dipantau.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--3" data-stagger>
+          <article class="feature-card" data-reveal>
+            <span class="card-icon">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div>
+              <h3>Tanpa FUP Selamanya</h3>
+              <p>Kecepatan tidak pernah diturunkan di akhir bulan meski dipakai operasional nonstop.</p>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="card-icon">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h3>Rp0 Biaya Awal</h3>
+              <p>Gratis biaya instalasi teknisi dan bebas biaya sewa perangkat ONT/modem selama berlangganan.</p>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="card-icon">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+            <div>
+              <h3>IP Dynamic-Public</h3>
+              <p>Pantau CCTV toko dan akses sistem kasir (POS) dari jarak jauh langsung lewat smartphone.</p>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="card-icon">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            <div>
+              <h3>Harga Ramah UMKM</h3>
+              <p>Mulai Rp150 rb/bln untuk koneksi fiber optik &amp; HFC yang jauh lebih stabil dari internet rumahan.</p>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="card-icon"><svg class="icon-20" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+            <div>
+              <h3>Infrastruktur Teruji</h3>
+              <p>Didukung jaringan PT Link Net Tbk (perusahaan terbuka) dengan pengalaman lebih dari 20 tahun.</p>
+            </div>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <span class="card-icon">
+              <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <h3>CS Bisnis 24/7</h3>
+              <p>Penanganan gangguan responsif melalui hotline resmi enterprise 021-29940808 setiap saat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Pricing Section + Interactive Recommender -->
+    <section id="paket" class="section section--cream">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">PAKET MICRO UMKM</span>
+          <h2>Pilih Kecepatan yang Pas untuk Usaha Anda</h2>
+          <p>Semua paket sudah termasuk IP Dynamic-Public, gratis ONT/modem, dan gratis pasang.</p>
+        </div>
+
+        <!-- Interactive Recommender -->
+        <div class="rec-wrap" data-reveal>
+          <span class="rec-label">Cocokkan kebutuhan usahamu:</span>
+          <div class="rec-bar" role="tablist" aria-label="Pilih tipe usaha">
+            <button type="button" class="rec-pill" data-plan="30" role="tab" aria-selected="false">Warung &amp; 1–2 CCTV</button>
+            <button type="button" class="rec-pill is-active" data-plan="50" role="tab" aria-selected="true">Toko Ramai &amp; Bengkel</button>
+            <button type="button" class="rec-pill" data-plan="100" role="tab" aria-selected="false">Online Shop &amp; Multi-Cabang</button>
+          </div>
+          <p id="rec-note" class="rec-note">Rekomendasi: <strong>Micro 50 Mbps (Rp165.000/bln)</strong> — paling pas untuk kasir POS, beberapa CCTV, dan aktivitas tim.</p>
+        </div>
+
+        <div class="pricing-grid" data-stagger>
+          <article class="price-card" data-plan-card="30" data-reveal>
+            <div class="price-card__top">
+              <div class="price-card__tier-row">
+                <span class="price-card__tier">MICRO 30</span>
+                <span class="badge-rec">DIREKOMENDASIKAN</span>
+              </div>
+              <div class="price-card__speed"><strong>30</strong><span>Mbps</span></div>
+              <p class="price-card__desc">Cocok untuk warung, kios &amp; 1–2 CCTV</p>
+              <div class="price-card__amount"><strong>Rp150.000</strong><span>/bln</span></div>
+              <ul class="price-card__list">
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>True Unlimited tanpa FUP</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>IP Dynamic-Public siap CCTV</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>Gratis sewa ONT/Modem</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>Gratis biaya instalasi</li>
+              </ul>
+            </div>
+            <a class="btn btn-dark-outline btn-full" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20tertarik%20daftar%20Paket%20Micro%2030%20Mbps%20(Rp150.000%2Fbln)." target="_blank" rel="noopener">Pilih Paket 30 Mbps</a>
+          </article>
+
+          <article class="price-card price-card--featured is-recommended" data-plan-card="50" data-reveal>
+            <div class="price-card__top">
+              <div class="price-card__tier-row">
+                <span class="price-card__tier text-crimson">MICRO 50</span>
+                <span class="badge-popular">PALING POPULER</span>
+              </div>
+              <div class="price-card__speed"><strong>50</strong><span>Mbps</span></div>
+              <p class="price-card__desc">Ideal untuk toko ramai, bengkel &amp; live selling</p>
+              <div class="price-card__amount price-card__amount--crimson"><strong>Rp165.000</strong><span>/bln</span></div>
+              <ul class="price-card__list">
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>True Unlimited tanpa FUP</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>IP Dynamic-Public siap CCTV</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>Gratis sewa ONT/Modem</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>Gratis biaya instalasi</li>
+              </ul>
+            </div>
+            <a class="btn btn-yellow btn-sheen btn-full" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20tertarik%20daftar%20Paket%20Micro%2050%20Mbps%20(Rp165.000%2Fbln)." target="_blank" rel="noopener">Pilih Paket 50 Mbps</a>
+          </article>
+
+          <article class="price-card" data-plan-card="100" data-reveal>
+            <div class="price-card__top">
+              <div class="price-card__tier-row">
+                <span class="price-card__tier">MICRO 100</span>
+                <span class="badge-rec">DIREKOMENDASIKAN</span>
+              </div>
+              <div class="price-card__speed"><strong>100</strong><span>Mbps</span></div>
+              <p class="price-card__desc">Terbaik untuk online shop, multi-CCTV &amp; cabang</p>
+              <div class="price-card__amount"><strong>Rp180.000</strong><span>/bln</span></div>
+              <ul class="price-card__list">
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>True Unlimited tanpa FUP</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>IP Dynamic-Public siap CCTV</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>Gratis sewa ONT/Modem</li>
+                <li><svg class="icon-16 text-green" aria-hidden="true"><use href="#icon-check"/></svg>Gratis biaya instalasi</li>
+              </ul>
+            </div>
+            <a class="btn btn-dark-outline btn-full" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20tertarik%20daftar%20Paket%20Micro%20100%20Mbps%20(Rp180.000%2Fbln)." target="_blank" rel="noopener">Pilih Paket 100 Mbps</a>
+          </article>
+        </div>
+
+        <p class="pricing-note" data-reveal>*Harga belum termasuk PPN 11%. Bingung pilih kapasitas yang pas? <a href="https://wa.me/6287744940323?text=Halo%2C%20saya%20ingin%20konsultasi%20memilih%20Paket%20Micro%20yang%20tepat%20untuk%20usaha%20saya." target="_blank" rel="noopener">Konsultasi gratis via WhatsApp →</a></p>
+      </div>
+    </section>
+
+    <!-- 8. Use-Case Section -->
+    <section id="usaha" class="section section--white">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">SOLUSI PER SEGMEN</span>
+          <h2>Satu Koneksi Andal untuk Berbagai Jenis Usaha</h2>
+        </div>
+
+        <div class="cards-grid cards-grid--4" data-stagger>
+          <article class="usecase-card" data-reveal>
+            <span class="card-icon card-icon--lg">
+              <svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <h3>Toko, Kios &amp; Warung</h3>
+            <p>Pantau stok, transaksi kasir, dan karyawan via CCTV kapan saja dari HP.</p>
+          </article>
+
+          <article class="usecase-card" data-reveal>
+            <span class="card-icon card-icon--lg">
+              <svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
+            <h3>Bengkel &amp; Jasa</h3>
+            <p>Awasi area kerja dan kendaraan pelanggan meski Anda sedang di luar lokasi.</p>
+          </article>
+
+          <article class="usecase-card" data-reveal>
+            <span class="card-icon card-icon--lg">
+              <svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <h3>Online Shop &amp; Live</h3>
+            <p>Upload katalog, live streaming jualan, dan balas chat pelanggan tanpa lag.</p>
+          </article>
+
+          <article class="usecase-card" data-reveal>
+            <span class="card-icon card-icon--lg">
+              <svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="12" y1="14" x2="6.5" y2="17"/><line x1="12" y1="14" x2="17.5" y2="17"/></svg>
+            </span>
+            <h3>Multi-Cabang</h3>
+            <p>Hubungkan beberapa outlet dan server kasir lebih mudah lewat satu IP publik.</p>
+          </article>
+        </div>
+
+        <div class="info-bar" data-reveal>
+          <svg class="icon-20 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <p><strong>Apa itu IP Dynamic-Public?</strong> Alamat IP publik yang dapat diakses dari luar jaringan usaha Anda — siap untuk CCTV online, remote kasir (POS), hingga VPN.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 4-Step Registration Flow + Anti-Fraud Box -->
+    <section id="alur" class="section section--cream">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">ALUR PENDAFTARAN</span>
+          <h2>4 Langkah Cepat Hingga Internet Aktif</h2>
+          <p>Didampingi langsung oleh Agen Resmi Linknet SMB dari cek jaringan sampai pemasangan selesai.</p>
+        </div>
+
+        <div class="cards-grid cards-grid--4" data-stagger>
+          <article class="step-card" data-reveal>
+            <span class="step-card__num">01</span>
+            <div>
+              <h3>Kirim Titik Lokasi</h3>
+              <p>Cukup 1–2 klik titik Google Maps atau GPS Anda ke WhatsApp kami.</p>
+            </div>
+          </article>
+          <article class="step-card" data-reveal>
+            <span class="step-card__num">02</span>
+            <div>
+              <h3>Cek Jaringan Manual</h3>
+              <p>Kami verifikasi langsung ketersediaan slot fiber/HFC di alamat Anda.</p>
+            </div>
+          </article>
+          <article class="step-card" data-reveal>
+            <span class="step-card__num">03</span>
+            <div>
+              <h3>Input Data</h3>
+              <p>Lengkapi data pemilik usaha, jenis usaha, dan paket pilihan Anda.</p>
+            </div>
+          </article>
+          <article class="step-card" data-reveal>
+            <span class="step-card__num">04</span>
+            <div>
+              <h3>Teknisi Datang</h3>
+              <p>Penjadwalan instalasi cepat oleh teknisi resmi hingga layanan aktif.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="antifraud-box" data-reveal>
+          <span class="antifraud-box__icon"><svg class="icon-22 text-green" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+          <div>
+            <strong>100% Aman &amp; Bebas Penipuan</strong>
+            <p>Seluruh pembayaran tagihan bulanan hanya dilakukan melalui kanal pembayaran resmi PT Link Net Tbk (Virtual Account, e-Wallet, ATM, Alfamart/Indomaret) atas nama First Media / Linknet — tidak pernah ke rekening pribadi sales atau teknisi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Condensed FAQ Section -->
+    <section id="faq" class="section section--white">
+      <div class="container faq-split">
+        <div class="faq-split__intro" data-reveal>
+          <span class="eyebrow">FAQ</span>
+          <h2>Pertanyaan yang Sering Diajukan</h2>
+          <p>Masih ada pertanyaan soal jaringan, tagihan, atau pilihan paket? Tanya langsung ke Agen Resmi.</p>
+          <a class="btn btn-yellow btn-sheen btn-sm" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20Linknet%20SMB%20Paket%20Micro." target="_blank" rel="noopener">
+            <svg class="icon-16" aria-hidden="true"><use href="#icon-wa"/></svg>
+            Tanya via WhatsApp (0877-4494-0323)
+          </a>
+        </div>
+
+        <div class="faq-list" data-stagger>
+          <details open data-reveal>
+            <summary>Apakah ini layanan resmi PT Link Net Tbk?</summary>
+            <p>Ya. Halaman ini dikelola oleh Agen Penjualan Resmi Linknet SMB. Instalasi dilakukan teknisi resmi dan seluruh tagihan dibayar langsung ke rekening resmi PT Link Net Tbk.</p>
+          </details>
+          <details data-reveal>
+            <summary>Apakah ada batas FUP yang membuat internet melambat?</summary>
+            <p>Tidak ada. Koneksinya 100% True Unlimited tanpa FUP — kecepatan internet tidak akan diturunkan berapa pun pemakaian Anda hingga akhir bulan.</p>
+          </details>
+          <details data-reveal>
+            <summary>Apakah ada biaya pemasangan atau sewa modem?</summary>
+            <p>Tidak ada. Semua biaya pemasangan teknisi dan sewa perangkat ONT/modem sudah GRATIS (Rp0 biaya awal).</p>
+          </details>
+          <details data-reveal>
+            <summary>Apakah semua alamat pasti bisa dipasang?</summary>
+            <p>Pemasangan bergantung pada ketersediaan jaringan fiber optik/HFC dan kapasitas slot di lokasi usaha Anda. Cukup kirim titik lokasi via fitur <a href="#coverage" class="js-go-coverage">Cek Coverage (1–2 Klik)</a> di bawah agar kami bantu cek secara manual dan akurat.</p>
+          </details>
+          <details data-reveal>
+            <summary>Kenapa saat bayar tagihan muncul nama “First Media”?</summary>
+            <p>First Media adalah merek layanan resmi di bawah PT Link Net Tbk yang terdaftar di kanal pembayaran (Virtual Account, e-Wallet, ATM, dan minimarket).</p>
+          </details>
+          <details data-reveal>
+            <summary>Bagaimana jika terjadi gangguan koneksi?</summary>
+            <p>Customer service bisnis 24/7 siap membantu melalui hotline resmi Linknet <a href="tel:02129940808">021-29940808</a> atau email <a href="mailto:enterprise.interaction@linknet.co.id">enterprise.interaction@linknet.co.id</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Testimoni UMKM Section ("8 Warung Sudah Pasang") -->
+    <section id="testimoni" class="section section--cream">
+      <div class="container">
+        <div class="testimoni-head">
+          <div class="section-head" data-reveal>
+            <span class="eyebrow">TESTIMONI PELANGGAN UMKM</span>
+            <h2>Sudah Dipercaya 8 Warung &amp; Pelaku Usaha</h2>
+            <p>Pengalaman nyata pemilik warung yang sudah aktif memakai Linknet SMB Paket Micro lewat Agen Resmi.</p>
+          </div>
+
+          <div class="proof-pill" data-reveal>
+            <div class="proof-pill__stars">
+              <span class="stars" aria-label="Rating 5 dari 5">
+                <svg class="icon-15 text-gold" aria-hidden="true"><use href="#icon-star"/></svg>
+                <svg class="icon-15 text-gold" aria-hidden="true"><use href="#icon-star"/></svg>
+                <svg class="icon-15 text-gold" aria-hidden="true"><use href="#icon-star"/></svg>
+                <svg class="icon-15 text-gold" aria-hidden="true"><use href="#icon-star"/></svg>
+                <svg class="icon-15 text-gold" aria-hidden="true"><use href="#icon-star"/></svg>
+              </span>
+              <strong data-count="8" data-suffix=" Warung Terpasang">8 Warung Terpasang</strong>
+            </div>
+            <div class="proof-pill__status">
+              <svg class="icon-14 text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Aktif &amp; Stabil Tanpa FUP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Kartu Testimoni Utama (Silakan ganti nama pemilik, nama warung, dan kutipan sesuai data asli Anda) -->
+        <div class="cards-grid cards-grid--3" data-stagger>
+          <article class="testi-card" data-reveal>
+            <div class="testi-card__top">
+              <div class="testi-card__meta">
+                <span class="stars" aria-hidden="true">
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                </span>
+                <span class="badge-installed">Terpasang</span>
+              </div>
+              <p class="testi-card__quote">“Alhamdulillah sekarang bisa pantau CCTV warung dari rumah lewat HP. Pasangnya gratis, modem dipinjami, dan harganya pas banget buat warung.”</p>
+            </div>
+            <div class="testi-card__author">
+              <span class="avatar-initials" aria-hidden="true">HB</span>
+              <div>
+                <strong>Hendra · Warung Sembako Barokah</strong>
+                <span>Paket Micro 30 Mbps</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card" data-reveal>
+            <div class="testi-card__top">
+              <div class="testi-card__meta">
+                <span class="stars" aria-hidden="true">
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                </span>
+                <span class="badge-installed">Terpasang</span>
+              </div>
+              <p class="testi-card__quote">“WiFi buat pelanggan lancar terus sampai akhir bulan nggak pernah lemot karena tanpa FUP. Dibantu agen dari cek lokasi sampai teknisi datang, cepat sekali.”</p>
+            </div>
+            <div class="testi-card__author">
+              <span class="avatar-initials" aria-hidden="true">ST</span>
+              <div>
+                <strong>Siti · Warung Makan &amp; Kopi Sederhana</strong>
+                <span>Paket Micro 50 Mbps</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card" data-reveal>
+            <div class="testi-card__top">
+              <div class="testi-card__meta">
+                <span class="stars" aria-hidden="true">
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                  <svg class="icon-15 text-gold"><use href="#icon-star"/></svg>
+                </span>
+                <span class="badge-installed">Terpasang</span>
+              </div>
+              <p class="testi-card__quote">“Transaksi kasir dan mesin EDC jauh lebih stabil sekarang. Pembayaran bulanan juga aman langsung lewat Virtual Account resmi, jadi tenang.”</p>
+            </div>
+            <div class="testi-card__author">
+              <span class="avatar-initials" aria-hidden="true">RZ</span>
+              <div>
+                <strong>Rizal · Warung Kelontong Maju Jaya</strong>
+                <span>Paket Micro 50 Mbps</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Daftar 8 Warung Terpasang (Silakan ubah ke 8 nama warung pelanggan asli Anda) -->
+        <div class="warung-list-card" data-reveal>
+          <div class="warung-list-card__head">
+            <strong>Daftar 8 Warung Sudah Terpasang &amp; Aktif</strong>
+            <span>100% Terverifikasi Aktif</span>
+          </div>
+          <ul class="warung-grid" data-stagger>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Sembako Barokah</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Makan Sederhana</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Kelontong Maju Jaya</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Kopi Nusantara</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Bakso &amp; Mie Berkah</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Madura 24 Jam</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Angkringan Mas Budi</span></li>
+            <li data-reveal><svg class="icon-15 text-green" aria-hidden="true"><use href="#icon-check"/></svg><span>Warung Frozen Food Amanah</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Cek Coverage Area CTA + 1-2 Click Map Pin to WhatsApp -->
+    <section id="coverage" class="coverage-band">
+      <div class="container coverage-band__grid">
+        <div class="coverage-band__pitch" data-reveal>
+          <span class="eyebrow eyebrow--gold">CEK JANGKAUAN MANUAL &amp; AKURAT</span>
+          <h2>Cek Coverage di Lokasi Usaha Anda Sekarang</h2>
+          <p>Pengecekan jaringan dilakukan manual oleh Agen Resmi agar akurat. Cukup kirim titik lokasi usaha Anda (1–2 klik), kami cekkan slot fiber/HFC gratis!</p>
+          <div class="coverage-pills">
+            <span><svg class="icon-14 text-gold" aria-hidden="true"><use href="#icon-check"/></svg>Gratis Pasang</span>
+            <span><svg class="icon-14 text-gold" aria-hidden="true"><use href="#icon-check"/></svg>Gratis Modem</span>
+            <span><svg class="icon-14 text-gold" aria-hidden="true"><use href="#icon-check"/></svg>Tanpa FUP</span>
+          </div>
+          <p class="coverage-band__contact">WhatsApp Agen Resmi: <strong>0877-4494-0323</strong></p>
+        </div>
+
+        <form id="coverage-form" class="coverage-form" novalidate data-reveal>
+          <div class="coverage-form__head">
+            <h3>Kirim Titik Lokasi (1–2 Klik)</h3>
+            <div class="step-chips" aria-label="Langkah pengiriman lokasi">
+              <span id="chip-step-1" class="step-chip is-active">1. Pilih Titik</span>
+              <span class="step-chip-arrow" aria-hidden="true">→</span>
+              <span id="chip-step-2" class="step-chip">2. Kirim ke WA</span>
+            </div>
+          </div>
+
+          <!-- Klik 1: GPS Instan atau Cari Wilayah di Peta -->
+          <div class="map-actions">
+            <button id="btn-gps" class="btn btn-dark-outline btn-gps" type="button">
+              <svg class="icon-16" aria-hidden="true"><use href="#icon-pin"/></svg>
+              <span>1. Ambil Titik GPS Saya</span>
+            </button>
+            <div class="map-search-row">
+              <input id="map-search" type="text" placeholder="Cari area / kelurahan (misal: Bekasi Timur)" aria-label="Cari area atau kelurahan">
+              <button id="btn-search-loc" class="btn btn-outline btn-search-loc" type="button">Cari</button>
+            </div>
+          </div>
+
+          <!-- Interactive Pin-Drop Map -->
+          <div id="map-shell" class="map-shell">
+            <div id="coverage-map" class="coverage-map" role="region" aria-label="Peta pilih titik lokasi usaha"></div>
+            <p class="map-hint">Tap peta atau geser pin merah tepat ke lokasi usaha Anda</p>
+          </div>
+
+          <!-- Live Pin Status -->
+          <div id="pin-status" class="pin-status">
+            <span class="pin-status__dot" aria-hidden="true"></span>
+            <span id="pin-status-text">Belum ada titik dipilih — klik GPS atau tap langsung di peta</span>
+          </div>
+
+          <!-- Auto-filled Google Maps Link / Manual Address -->
+          <div class="field">
+            <label for="lokasi">Titik Google Maps / Alamat Lengkap</label>
+            <input id="lokasi" name="lokasi" type="text" placeholder="Otomatis terisi dari peta / GPS, atau tempel link Maps" required>
+          </div>
+
+          <!-- Optional Details (Non-blocking so 2 clicks is enough) -->
+          <div class="optional-grid">
+            <div class="field">
+              <label for="nama">Nama / Nama Usaha <span class="opt-tag">(opsional)</span></label>
+              <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Warung Budi">
+            </div>
+            <div class="field">
+              <label for="paket-select">Paket Diminati <span class="opt-tag">(opsional)</span></label>
+              <select id="paket-select" name="paket">
+                <option value="Micro 30 Mbps (Rp150.000/bln)">Micro 30 Mbps</option>
+                <option value="Micro 50 Mbps (Rp165.000/bln)" selected>Micro 50 Mbps (Populer)</option>
+                <option value="Micro 100 Mbps (Rp180.000/bln)">Micro 100 Mbps</option>
+                <option value="Belum tahu (minta saran agen)">Minta Saran Agen</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Klik 2: Kirim Langsung ke WhatsApp -->
+          <button id="btn-send-wa" class="btn btn-yellow btn-sheen btn-full" type="submit">
+            <svg class="icon-18" aria-hidden="true"><use href="#icon-wa"/></svg>
+            <span>2. Kirim Titik Maps ke WhatsApp</span>
+          </button>
+
+          <p id="form-error" class="form-msg form-msg--err" role="alert" hidden></p>
+          <p id="form-ok" class="form-msg form-msg--ok" role="status" hidden>WhatsApp dibuka dengan titik lokasi Anda. Tinggal tekan kirim.</p>
+          <p class="coverage-form__note">Titik lokasi dikirim langsung ke WA Agen Resmi · Konsultasi gratis</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <span class="brand__wordmark brand__wordmark--sm">linknet</span>
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-linknet-mark"/></svg>
+          <strong>SMB Official Sales Partner</strong>
+        </div>
+        <div class="site-footer__contacts">
+          <span>Hotline CS 24/7: <a href="tel:02129940808"><strong>021-29940808</strong></a></span>
+          <span class="dot" aria-hidden="true">·</span>
+          <a href="mailto:enterprise.interaction@linknet.co.id">enterprise.interaction@linknet.co.id</a>
+          <span class="dot" aria-hidden="true">·</span>
+          <span>WhatsApp Agent: <a href="https://wa.me/6287744940323" target="_blank" rel="noopener"><strong>0877-4494-0323</strong></a></span>
+        </div>
+      </div>
+      <hr class="site-footer__rule">
+      <p class="site-footer__disclaimer">
+        <strong>Disclaimer:</strong> Media informasi &amp; pemasaran resmi oleh Agen Penjualan Linknet SMB (bukan website korporat utama PT Link Net Tbk). Linknet dan First Media adalah merek resmi PT Link Net Tbk. Ketersediaan layanan bergantung pada jangkauan jaringan di lokasi Anda. Harga belum termasuk PPN 11%. &nbsp;·&nbsp; © <span id="year">2026</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp CTA -->
+  <div class="fab">
+    <a class="btn btn-yellow btn-sheen fab__btn" href="https://wa.me/6287744940323?text=Halo%2C%20saya%20ingin%20diskusi%20dan%20registrasi%20Paket%20Micro%20Linknet%20SMB." target="_blank" rel="noopener">
+      <span class="fab__pulse" aria-hidden="true"></span>
+      <svg class="icon-16" aria-hidden="true"><use href="#icon-wa"/></svg>
+      <span>Chat Agen Resmi via WhatsApp</span>
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
