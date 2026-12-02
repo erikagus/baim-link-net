@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light only;
   --bg: #ffffff;
   --cream: #fdf5ec;
   --cream-soft: #faf8f6;
@@ -34,6 +35,8 @@
 }
 
 html {
+  color-scheme: light only;
+  background-color: #ffffff;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
 }
@@ -43,8 +46,9 @@ body {
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.6;
-  color: var(--ink);
-  background-color: var(--bg);
+  color: #1a1817;
+  background-color: #ffffff;
+  color-scheme: light only;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1206,10 +1210,14 @@ a {
 
 .faq-list details p {
   margin: 0;
-  padding: 0 18px 16px;
+  padding: 0 18px 10px;
   font-size: 13px;
   line-height: 21px;
   color: var(--muted);
+}
+
+.faq-list details p:last-child {
+  padding-bottom: 16px;
 }
 
 .faq-list details a {
